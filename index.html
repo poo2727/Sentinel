@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sentinel | Advanced Password Strength Analyzer</title>
+    <meta name="description" content="Check and analyze password strength in real time. Features client-side security, detailed entropy score, vulnerability checklist, recommendations, and a secure password generator.">
+    <link rel="stylesheet" href="style.css">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-glow" aria-hidden="true"></div>
+    
+    <main class="app-container">
+        <!-- Main Card -->
+        <section class="card" id="analyzer-card">
+            <!-- Header -->
+            <header class="card-header">
+                <div class="logo-container">
+                    <svg class="logo-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect>
+                        <path d="M7 11V7a5 5 0 0 1 10 0v4"></path>
+                    </svg>
+                </div>
+                <h1 class="card-title">Sentinel</h1>
+                <p class="card-subtitle">Real-time Password Strength Intelligence</p>
+            </header>
+
+            <!-- Password Input Section -->
+            <div class="input-section">
+                <label for="password-input" class="input-label">Enter Password</label>
+                <div class="input-wrapper">
+                    <input type="password" id="password-input" placeholder="Type a password..." autocomplete="off" spellcheck="false" required>
+                    
+                    <button type="button" id="toggle-password-btn" class="input-action-btn" aria-label="Toggle password visibility">
+                        <!-- Eye Icon -->
+                        <svg class="icon eye-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"></path>
+                            <circle cx="12" cy="12" r="3"></circle>
+                        </svg>
+                        <!-- Eye Off Icon (Hidden by default) -->
+                        <svg class="icon eye-off-icon hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M17.94 17.94A10.07 10.07 0 0 1 12 20c-7 0-11-8-11-8a18.45 18.45 0 0 1 5.06-5.94M9.9 4.24A9.12 9.12 0 0 1 12 4c7 0 11 8 11 8a18.5 18.5 0 0 1-2.16 3.19m-6.72-1.07a3 3 0 1 1-4.24-4.24"></path>
+                            <line x1="1" y1="1" x2="23" y2="23"></line>
+                        </svg>
+                    </button>
+
+                    <button type="button" id="copy-password-btn" class="input-action-btn" aria-label="Copy password to clipboard">
+                        <!-- Copy Icon -->
+                        <svg class="icon copy-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                            <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Strength Bar & Score -->
+            <div class="strength-meter-section">
+                <div class="meter-header">
+                    <span id="strength-label" class="strength-status">Awaiting Input...</span>
+                    <span id="strength-score-label" class="strength-score">0/100</span>
+                </div>
+                <div class="progress-bar-container">
+                    <div id="progress-bar" class="progress-bar"></div>
+                </div>
+            </div>
+
+            <!-- Validation Checklist -->
+            <div class="checklist-section">
+                <h2 class="section-title">Security Check</h2>
+                <ul class="checklist" id="security-checklist">
+                    <li id="check-length" class="checklist-item">
+                        <span class="check-icon">
+                            <svg class="cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                            <svg class="tick hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        </span>
+                        <span class="check-text">At least 8 characters</span>
+                    </li>
+                    <li id="check-upper" class="checklist-item">
+                        <span class="check-icon">
+                            <svg class="cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                            <svg class="tick hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        </span>
+                        <span class="check-text">Uppercase letter (A-Z)</span>
+                    </li>
+                    <li id="check-lower" class="checklist-item">
+                        <span class="check-icon">
+                            <svg class="cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                            <svg class="tick hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        </span>
+                        <span class="check-text">Lowercase letter (a-z)</span>
+                    </li>
+                    <li id="check-number" class="checklist-item">
+                        <span class="check-icon">
+                            <svg class="cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                            <svg class="tick hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        </span>
+                        <span class="check-text">Numerical digit (0-9)</span>
+                    </li>
+                    <li id="check-symbol" class="checklist-item">
+                        <span class="check-icon">
+                            <svg class="cross" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
+                            <svg class="tick hidden" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                        </span>
+                        <span class="check-text">Special character (e.g. !@#$%)</span>
+                    </li>
+                </ul>
+            </div>
+
+            <!-- Dynamic Suggestions -->
+            <div id="suggestions-section" class="suggestions-section hidden">
+                <h2 class="section-title">Suggestions</h2>
+                <div id="suggestions-list" class="suggestions-list">
+                    <!-- Suggestions added by JS -->
+                </div>
+            </div>
+
+            <!-- Generator Option Accordion Trigger -->
+            <button type="button" id="generator-toggle" class="accordion-trigger" aria-expanded="false" aria-controls="generator-panel">
+                <span>Generate a Strong Password</span>
+                <svg class="accordion-arrow" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <polyline points="6 9 12 15 18 9"></polyline>
+                </svg>
+            </button>
+
+            <!-- Password Generator Panel -->
+            <div id="generator-panel" class="generator-panel collapsed">
+                <div class="generator-wrapper">
+                    <!-- Generator Length Slider -->
+                    <div class="slider-group">
+                        <div class="slider-header">
+                            <label for="length-slider">Length: <span id="length-val">16</span></label>
+                        </div>
+                        <input type="range" id="length-slider" min="8" max="32" value="16" class="custom-slider">
+                    </div>
+
+                    <!-- Generator Checkboxes -->
+                    <div class="checkbox-grid">
+                        <label class="custom-checkbox">
+                            <input type="checkbox" id="gen-upper" checked>
+                            <span class="checkbox-box"></span>
+                            Uppercase (A-Z)
+                        </label>
+                        <label class="custom-checkbox">
+                            <input type="checkbox" id="gen-lower" checked>
+                            <span class="checkbox-box"></span>
+                            Lowercase (a-z)
+                        </label>
+                        <label class="custom-checkbox">
+                            <input type="checkbox" id="gen-numbers" checked>
+                            <span class="checkbox-box"></span>
+                            Numbers (0-9)
+                        </label>
+                        <label class="custom-checkbox">
+                            <input type="checkbox" id="gen-symbols" checked>
+                            <span class="checkbox-box"></span>
+                            Symbols (!@#$%)
+                        </label>
+                    </div>
+
+                    <button type="button" id="generate-btn" class="primary-btn">
+                        <span>Generate & Fill Password</span>
+                        <svg class="btn-icon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M21.5 2v6h-6M21.34 15.57a10 10 0 1 1-.57-8.38l5.67-5.67"></path>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Toast Notification -->
+        <div id="toast" class="toast" role="alert" aria-live="assertive" aria-hidden="true">
+            Password copied to clipboard!
+        </div>
+    </main>
+
+    <footer class="footer">
+        <p>🔒 100% Client-Side Evaluation. Your password never leaves your browser.</p>
+    </footer>
+
+    <script src="script.js"></script>
+</body>
+</html>
